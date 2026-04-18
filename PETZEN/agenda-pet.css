@@ -1,0 +1,205 @@
+/* Estilos básicos para a agenda de pets */
+
+/* Variáveis CSS para cores e estilos - Paleta: Verde escuro, Rosa/Mauve, Verde claro */
+:root {
+  --bg: #FFF9F5; /* Cor de fundo */
+  --surface: rgb(212, 140, 145); /* Cor de superfície */
+  --primary: rgb(8, 87, 22); /* Cor primária */
+  --text: rgb(8, 87, 22); /* Cor do texto */
+  --border: rgba(8, 87, 22, 0.2); /* Cor da borda */
+}
+
+/* Estilos para o corpo da página */
+body {
+  font-family: Arial, sans-serif; /* Fonte padrão */
+  background: url('fundopet.img.png') no-repeat center center / cover; /* Imagem de fundo */
+  background-color: var(--bg); /* Fallback para fundo */
+  color: var(--text); /* Cor do texto */
+  margin: 0; /* Remove margem */
+  padding: 0; /* Remove padding */
+}
+
+/* Container principal da aplicação */
+.app {
+  display: flex; /* Layout flexível */
+  flex-direction: column; /* Direção vertical */
+}
+
+/* Barra de navegação no topo */
+.top-nav {
+  display: flex; /* Layout flexível */
+  background-color: var(--surface); /* Fundo rosa/mauve */
+  padding: 10px; /* Padding interno */
+  gap: 10px; /* Espaço entre itens */
+}
+
+/* Botões da navegação */
+.nav-btn {
+  padding: 10px 15px; /* Padding interno */
+  background-color: rgba(212, 140, 145, 0.5); /* Fundo semi-transparente */
+  color: var(--text); /* Cor do texto */
+  border: 1px solid var(--border); /* Borda */
+  cursor: pointer; /* Cursor de mão */
+  border-radius: 4px; /* Bordas arredondadas */
+}
+
+/* Botão ativo na navegação */
+.nav-btn.active {
+  background-color: var(--primary); /* Fundo verde */
+  color: white; /* Texto branco */
+}
+
+/* Área principal do conteúdo */
+.main {
+  flex: 1; /* Ocupa espaço restante */
+  padding: 20px; /* Padding interno */
+}
+
+/* Páginas (inicialmente ocultas) */
+.page {
+  display: none; /* Oculta por padrão */
+}
+
+/* Página ativa (visível) */
+.page.active {
+  display: block; /* Mostra quando ativa */
+}
+
+/* Páginas com fundo branco */
+#page-agenda,
+#page-novo,
+#page-pets {
+  background-color: white; /* Fundo branco */
+  padding: 20px; /* Padding interno */
+  border-radius: 8px; /* Bordas arredondadas */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra leve */
+}
+
+/* Botões gerais */
+.btn {
+  padding: 10px 15px; /* Padding interno */
+  background-color: var(--primary); /* Fundo verde */
+  color: white; /* Texto branco */
+  border: none; /* Sem borda */
+  cursor: pointer; /* Cursor de mão */
+  border-radius: 4px; /* Bordas arredondadas */
+}
+
+/* Hover nos botões */
+.btn:hover {
+  background-color: rgb(11, 121, 31); /* Verde mais escuro no hover */
+}
+
+/* Grupos de formulário */
+.form-group {
+  margin-bottom: 15px; /* Margem inferior */
+}
+
+/* Labels dos formulários */
+.form-group label {
+  display: block; /* Bloco */
+  margin-bottom: 5px; /* Margem inferior */
+}
+
+/* Inputs, selects e textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; /* Largura total */
+  padding: 8px; /* Padding interno */
+  border: 1px solid var(--border); /* Borda */
+  border-radius: 4px; /* Bordas arredondadas */
+  background-color: var(--bg); /* Fundo */
+  color: var(--text); /* Texto */
+}
+
+/* Lista de eventos */
+.events-list {
+  list-style: none; /* Sem marcadores */
+  padding: 0; /* Sem padding */
+}
+
+/* Cards de eventos */
+.event-card {
+  background-color: var(--surface); /* Fundo rosa/mauve */
+  border: 1px solid var(--border); /* Borda */
+  padding: 15px; /* Padding interno */
+  margin-bottom: 10px; /* Margem inferior */
+  border-radius: 4px; /* Bordas arredondadas */
+}
+
+/* Cards de pets */
+.pet-card {
+  background-color: var(--surface); /* Fundo rosa/mauve */
+  border: 1px solid var(--border); /* Borda */
+  padding: 15px; /* Padding interno */
+  margin-bottom: 10px; /* Margem inferior */
+  border-radius: 4px; /* Bordas arredondadas */
+  text-align: center; /* Centralizado */
+}
+
+/* Grade de estatísticas */
+.stats-grid {
+  display: flex; /* Layout flexível */
+  gap: 10px; /* Espaço entre itens */
+  margin-bottom: 20px; /* Margem inferior */
+}
+
+/* Cards de estatísticas */
+.stat-card {
+  background-color: var(--surface); /* Fundo rosa/mauve */
+  border: 1px solid var(--border); /* Borda */
+  padding: 15px; /* Padding interno */
+  border-radius: 4px; /* Bordas arredondadas */
+  flex: 1; /* Ocupa espaço igual */
+}
+
+/* Linhas de formulário */
+.form-row {
+  display: flex; /* Layout flexível */
+  gap: 10px; /* Espaço entre itens */
+}
+
+/* Grupos dentro de linhas */
+.form-row .form-group {
+  flex: 1; /* Ocupa espaço igual */
+}
+
+/* Ações do formulário */
+.form-actions {
+  display: flex; /* Layout flexível */
+  gap: 10px; /* Espaço entre itens */
+  margin-top: 15px; /* Margem superior */
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+  .top-nav {
+    flex-direction: column; /* Navegação vertical */
+    padding: 5px; /* Padding menor */
+  }
+
+  .nav-btn {
+    padding: 8px 10px; /* Padding menor */
+    font-size: 14px; /* Fonte menor */
+  }
+
+  .main {
+    padding: 10px; /* Padding menor */
+  }
+
+  .stats-grid {
+    flex-direction: column; /* Estatísticas vertical */
+  }
+
+  .form-row {
+    flex-direction: column; /* Formulários vertical */
+    gap: 0; /* Sem gap */
+  }
+
+  .event-card,
+  .pet-card,
+  .stat-card {
+    padding: 10px; /* Padding menor */
+  }
+}

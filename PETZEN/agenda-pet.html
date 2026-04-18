@@ -1,0 +1,218 @@
+<!-- Declaração do tipo de documento HTML5 -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- Cabeçalho da página: metadados, título e links para estilos -->
+<head>
+  <!-- Define a codificação de caracteres como UTF-8 -->
+  <meta charset="UTF-8" />
+  <!-- Configura a viewport para dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Título da página que aparece na aba do navegador -->
+  <title>Agenda do Pet</title>
+  <!-- Link para fonte externa do Google Fonts (Playfair Display) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <!-- Link para o arquivo CSS personalizado -->
+  <link rel="stylesheet" href="agenda-pet.css" />
+</head>
+<!-- Corpo da página: conteúdo principal -->
+<body>
+
+<!-- Container principal da aplicação -->
+<div class="app">
+
+  <!-- Barra de navegação no topo: botões para alternar entre páginas -->
+  <nav class="top-nav">
+    <!-- Botão para página Agenda (ativo por padrão) -->
+    <button class="nav-btn active" onclick="showPage('agenda')">Agenda</button>
+    <!-- Botão para página Novo evento -->
+    <button class="nav-btn" onclick="showPage('novo')">Novo evento</button>
+    <!-- Botão para página Meus pets -->
+    <button class="nav-btn" onclick="showPage('pets')">Meus pets</button>
+  </nav>
+
+  <!-- Área principal do conteúdo: onde as páginas são exibidas -->
+  <main class="main">
+
+    <!-- Página Agenda: mostra eventos próximos e passados -->
+    <div class="page active" id="page-agenda">
+      <!-- Cabeçalho da página: título, subtítulo e botão para novo evento -->
+      <div class="page-header">
+        <div>
+          <!-- Título principal da página -->
+          <h1 class="page-title">Agenda</h1>
+          <!-- Subtítulo explicativo -->
+          <p class="page-subtitle">Acompanhe os cuidados do seu pet</p>
+        </div>
+        <!-- Botão para criar novo evento -->
+        <button class="btn btn-primary" onclick="showPage('novo')">+ Novo evento</button>
+      </div>
+
+      <!-- Seção de eventos próximos -->
+      <div class="events-section">
+        <div class="section-header">
+          <!-- Título da seção -->
+          <span class="section-title">Próximos eventos</span>
+        </div>
+        <!-- Lista onde os eventos próximos são exibidos -->
+        <div class="events-list" id="upcoming-events"></div>
+      </div>
+
+      <!-- Seção de eventos anteriores -->
+      <div class="events-section">
+        <div class="section-header">
+          <!-- Título da seção -->
+          <span class="section-title">Eventos anteriores</span>
+        </div>
+        <!-- Lista onde os eventos passados são exibidos -->
+        <div class="events-list" id="past-events"></div>
+      </div>
+    </div>
+
+    <!-- Página Novo Evento: formulário para adicionar eventos -->
+    <div class="page" id="page-novo">
+      <!-- Cabeçalho da página -->
+      <div class="page-header">
+        <div>
+          <!-- Título da página -->
+          <h1 class="page-title">Novo evento</h1>
+          <!-- Subtítulo explicativo -->
+          <p class="page-subtitle">Agende uma consulta, vacina ou cuidado</p>
+        </div>
+      </div>
+
+      <!-- Cartão do formulário -->
+      <div class="form-card">
+        <!-- Título do formulário -->
+        <div class="form-title">Informações do evento</div>
+
+        <!-- Campo para selecionar pet -->
+        <div class="form-group">
+          <label>Pet *</label>
+          <select id="ev-pet">
+            <option value="">Selecione o pet</option>
+          </select>
+        </div>
+
+        <!-- Linha com tipo e descrição -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de evento *</label>
+            <select id="ev-tipo">
+              <option value="consulta">🏥 Consulta veterinária</option>
+              <option value="vacina">💉 Vacinação</option>
+              <option value="banho">🛁 Banho e tosa</option>
+              <option value="outro">📌 Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Descrição *</label>
+            <input type="text" id="ev-desc" placeholder="Ex: Vacina V10, Consulta de rotina..." />
+          </div>
+        </div>
+
+        <!-- Linha com data e horário -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data *</label>
+            <input type="date" id="ev-data" />
+          </div>
+          <div class="form-group">
+            <label>Horário</label>
+            <input type="time" id="ev-hora" />
+          </div>
+        </div>
+
+        <!-- Divisor visual -->
+        <div class="form-divider"></div>
+
+        <!-- Campo para local -->
+        <div class="form-group">
+          <label>Local / Veterinário</label>
+          <input type="text" id="ev-local" placeholder="Ex: Clínica VetCare, Dr. Silva..." />
+        </div>
+
+        <!-- Campo para observações -->
+        <div class="form-group">
+          <label>Observações</label>
+          <textarea id="ev-obs" placeholder="Anotações, lembretes, dosagens..."></textarea>
+        </div>
+
+        <!-- Botões de ação -->
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="addEvent()">Salvar evento</button>
+          <button class="btn btn-outline" onclick="showPage('agenda')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Página Meus Pets: lista pets e formulário para adicionar -->
+    <div class="page" id="page-pets">
+      <!-- Cabeçalho da página -->
+      <div class="page-header">
+        <div>
+          <!-- Título da página -->
+          <h1 class="page-title">Meus pets</h1>
+          <!-- Subtítulo explicativo -->
+          <p class="page-subtitle">Gerencie seus animais de estimação</p>
+        </div>
+      </div>
+
+      <!-- Grade onde os pets são exibidos -->
+      <div class="pets-grid" id="pets-grid"></div>
+
+      <!-- Cartão do formulário para adicionar pet -->
+      <div class="form-card">
+        <!-- Título do formulário -->
+        <div class="form-title">Adicionar pet</div>
+
+        <!-- Linha com nome e espécie -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome *</label>
+            <input type="text" id="pet-nome" placeholder="Ex: Rex, Mia, Bolinha..." />
+          </div>
+          <div class="form-group">
+            <label>Espécie</label>
+            <select id="pet-especie">
+              <option value="🐶">🐶 Cachorro</option>
+              <option value="🐱">🐱 Gato</option>
+              <option value="🐦">🐦 Pássaro</option>
+              <option value="🐇">🐇 Coelho</option>
+              <option value="🐠">🐠 Peixe</option>
+              <option value="🦎">🦎 Réptil</option>
+              <option value="🐹">🐹 Roedor</option>
+              <option value="🐾">🐾 Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Linha com raça e data de nascimento -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Raça</label>
+            <input type="text" id="pet-raca" placeholder="Ex: Labrador, SRD..." />
+          </div>
+          <div class="form-group">
+            <label>Data de nascimento</label>
+            <input type="date" id="pet-nasc" />
+          </div>
+        </div>
+
+        <!-- Botão para adicionar pet -->
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="addPet()">Adicionar pet</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Notificação de sucesso (toast) que aparece temporariamente -->
+<div class="success-toast" id="toast"></div>
+
+<!-- Script JavaScript que controla a lógica da aplicação -->
+<script src="agenda-pet.js"></script>
+
+</body>
+</html>
